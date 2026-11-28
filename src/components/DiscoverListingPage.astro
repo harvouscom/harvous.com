@@ -40,7 +40,8 @@ import { fathomDiscover } from "../lib/fathom-events.ts";
 import { isDraftPageSlug } from "../lib/draft-pages.ts";
 import { withHarvousRef } from "../lib/outbound.ts";
 import {
-  DISCOVER_KIND_NOUN,
+  discoverKindNoun,
+  isDiscoverStudyPlan,
   DISCOVER_RESOURCE_TYPE_NOUN,
   discoverCategoryLabel,
   discoverListingCta,
@@ -57,7 +58,8 @@ interface Props {
 
 const { listing, related } = Astro.props;
 
-const kindNoun = DISCOVER_KIND_NOUN[listing.kind] ?? "Item";
+const kindNoun = discoverKindNoun(listing);
+const isPlan = isDiscoverStudyPlan(listing);
 const categoryLabel = listing.category ? discoverCategoryLabel(listing.category) : null;
 const preview = listing.preview ?? {};
 
@@ -290,7 +292,7 @@ const leaves = (href: string) => /^https?:/.test(href);
               {spine.map((title, i) => (
                 <div class="aui-row dl-thread__row">
                   <span class="aui-tile"><Icon name="fa7-solid:pen-to-square" /></span>
-                  <span><span class="aui-title">{title}</span><span class="aui-sub">Note {i + 2}</span></span>
+                  <span><span class="aui-title">{title}</span><span class="aui-sub">{isPlan ? "Step" : "Note"} {i + 2}</span></span>
                   <span />
                 </div>
               ))}
@@ -346,13 +348,19 @@ const leaves = (href: string) => /^https?:/.test(href);
             <span>from {source.name}</span>
           ) : sourceCredit ? (
             <span>based on <a href={withHarvousRef(sourceCredit.url)} target="_blank" rel="noopener">{sourceCredit.name}</a></span>
+          ) : preview.official && isPlan ? (
+            <span>from Harvous</span>
           ) : preview.official ? (
             <span>included with Harvous</span>
           ) : listing.authorDisplayName ? (
             <span>from {listing.authorDisplayName}</span>
           ) : null}
           {categoryLabel && <a href={`/discover/?use=${listing.category}`}>{categoryLabel}</a>}
-          {listing.kind === "pack" && noteCount && <span>{noteCount} notes</span>}
+          {isPlan ? (
+            <span>{preview.stepCount} steps</span>
+          ) : listing.kind === "pack" && noteCount ? (
+            <span>{noteCount} notes</span>
+          ) : null}
           {listing.installCount > 1 && <span>saved by {listing.installCount}</span>}
         </p>
         {listing.description && <p class="dl-lead">{listing.description}</p>}

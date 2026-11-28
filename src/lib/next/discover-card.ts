@@ -6,7 +6,8 @@
  */
 import { sanitizeListingHtml } from "../sanitize-listing-html.ts";
 import {
-  DISCOVER_KIND_NOUN,
+  discoverKindNoun,
+  isDiscoverStudyPlan,
   DISCOVER_RESOURCE_TYPE_NOUN,
   discoverListingCta,
   discoverListingHref,
@@ -47,7 +48,7 @@ export function toDiscoverCard(listing: DiscoverListing): Card {
 
   const preview = listing.preview ?? {};
   const source = listing.source ?? null;
-  const kindNoun = DISCOVER_KIND_NOUN[listing.kind] ?? "Item";
+  const kindNoun = discoverKindNoun(listing);
   const resourceType = listing.resourceType ?? null;
   const typeLabel = resourceType ? DISCOVER_RESOURCE_TYPE_NOUN[resourceType] : kindNoun;
   const fileType = (preview.fileType ?? "").trim().toUpperCase();
@@ -56,7 +57,7 @@ export function toDiscoverCard(listing: DiscoverListing): Card {
   const by = source
     ? typeLabel
     : preview.official
-      ? "Included"
+      ? isDiscoverStudyPlan(listing) ? "From Harvous" : "Included"
       : listing.authorDisplayName || preview.sourceName || null;
 
   const bodyHtml = sanitizeListingHtml(preview.bodyHtml ?? "");

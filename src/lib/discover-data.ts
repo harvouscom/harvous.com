@@ -164,6 +164,12 @@ export type DiscoverPreview = {
   headings?: string[];
   titles?: string[];
   noteCount?: number;
+  /**
+   * A study plan's step count. Present only on a pack whose Thread is a
+   * sequence (the app's `Threads.mode = 'sequence'`), so it is what tells a
+   * plan from a plain Thread of notes.
+   */
+  stepCount?: number;
   /** So a scripture note is not drawn as a plain one. */
   noteType?: string | null;
   /** Harvous's own — a built-in template. Shown as "From Harvous", never a byline. */
@@ -707,6 +713,17 @@ export const DISCOVER_KIND_BLURB: Record<DiscoverKind, string> = {
   resource: "A link, saved to your own library.",
 };
 
+/** A pack that installs as an ordered study plan rather than a loose Thread. */
+export function isDiscoverStudyPlan(listing: DiscoverListing): boolean {
+  return listing.kind === "pack" && (listing.preview?.stepCount ?? 0) > 0;
+}
+
+/** What to call a listing on a card or page: "Study plan" for a plan, else its kind. */
+export function discoverKindNoun(listing: DiscoverListing): string {
+  if (isDiscoverStudyPlan(listing)) return "Study plan";
+  return DISCOVER_KIND_NOUN[listing.kind] ?? "Item";
+}
+
 export function discoverCategoryLabel(id: string | null): string {
   if (!id) return "Uncategorized";
   return getDiscoverCategories().find((c) => c.id === id)?.label ?? id;
@@ -824,6 +841,15 @@ export function discoverListingCta(listing: DiscoverListing): DiscoverCtaPair {
     };
   }
 
+  if (isDiscoverStudyPlan(listing)) {
+    /* A plan is not in anyone's account yet, official or not: the button adds it. */
+    return {
+      primary: { href: buildInstallUrl(listing.slug), label: "Add this plan to my Harvous", external: true },
+      secondary: null,
+      note: "Free. The steps arrive in your Home in order, and you go at your own pace.",
+    };
+  }
+
   if (listing.preview?.official) {
     return {
       primary: {
@@ -863,7 +889,12 @@ export function discoverListingCta(listing: DiscoverListing): DiscoverCtaPair {
  * exactly what went in, which is what this did before.
  */
 export function sortedDiscoverListings(): DiscoverListing[] {
-  const byRecency = [...getDiscoverListings()].sort((a, b) => {
+  /* Harvous's own study plans lead: there are few, they are seasonal, and they
+     are the one thing here built to be started today and finished in weeks. */
+  const all = getDiscoverListings();
+  const featured = all.filter((l) => isDiscoverStudyPlan(l) && l.preview?.official);
+  const rest = all.filter((l) => !featured.includes(l));
+  const byRecency = [...rest].sort((a, b) => {
     const at = a.listedAt ? Date.parse(a.listedAt) : 0;
     const bt = b.listedAt ? Date.parse(b.listedAt) : 0;
     return bt - at;
@@ -877,9 +908,9 @@ export function sortedDiscoverListings(): DiscoverListing[] {
     else buckets.set(listing.kind, [listing]);
   }
 
-  const dealt: DiscoverListing[] = [];
+  const dealt: DiscoverListing[] = [...featured];
   const hands = [...buckets.values()];
-  for (let round = 0; dealt.length < byRecency.length; round++) {
+  for (let round = 0; dealt.length < featured.length + byRecency.length; round++) {
     for (const hand of hands) {
       const next = hand[round];
       if (next) dealt.push(next);
