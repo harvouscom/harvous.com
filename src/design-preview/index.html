@@ -256,8 +256,9 @@
 @media(max-width:380px){.b-t button{padding-inline:.7rem!important}}
 /* home: his paintings */
 .t{position:relative;isolation:isolate}.t-bg{position:absolute;z-index:-1;inset:.5rem;width:calc(100% - 1rem);height:calc(100% - 1rem);object-fit:cover;border-radius:clamp(32px,3.4vw,48px)}.t>p{color:#33323a!important}
-.hs{position:relative;isolation:isolate;overflow:hidden;border-radius:clamp(28px,3vw,42px);padding:clamp(1.75rem,3.6vw,3.25rem) clamp(1rem,3.4vw,3rem)}.hs-b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-.hs .brow{box-shadow:0 0 0 .5px rgba(30,25,15,.16),0 40px 70px -30px rgba(30,25,15,.5)}.hs-keep .hs-b{width:150%;max-width:none;object-position:0 90%;filter:saturate(1.25) brightness(.95)}
+.hs{--o:clamp(2rem,3.6vw,3.75rem);position:relative;isolation:isolate;padding:0 var(--o) var(--o) 0}.hs-b{position:absolute;right:0;bottom:0;width:64%;height:74%;object-fit:cover;border-radius:clamp(24px,2.6vw,36px);z-index:-1}
+.hs .d .brow,.hs .d>.win{box-shadow:0 0 0 1px rgba(30,25,15,.08),0 30px 60px -28px rgba(30,25,40,.36)}.hs-see,.hs-play{padding:0 0 var(--o) var(--o)}.hs-see .hs-b,.hs-play .hs-b{right:auto;left:0}.hs-keep .hs-b,.hs-play .hs-b{transform:scaleX(-1)}.hs-keep .hs-b{object-position:0 90%}.hs-play .hs-b{object-position:100% 30%;filter:brightness(1.18)}
+@media(max-width:700px){.hs,.hs-see,.hs-play{padding:0 0 2rem}.hs .hs-b{left:0;right:0;width:100%;height:56%}.hs>.m{width:82%!important;max-width:300px;margin-inline:auto}.hs-keep .two{padding-inline:16px!important}}
 @media(max-width:64rem){.t{padding-bottom:4rem}}
 @media(min-width:64.01rem) and (max-width:88rem){.t>p{max-width:12.5rem}}
 
