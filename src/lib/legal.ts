@@ -6,7 +6,7 @@ export const TERMS_UPDATED = "June 30, 2025";
  * Children's privacy policy (/privacy/children/). Update it with every
  * change to the policy; a material change also needs a new in-app notice version.
  */
-export const CHILD_PRIVACY_UPDATED = "December 28, 2026";
+export const CHILD_PRIVACY_UPDATED = "December 31, 2026";
 
 /**
  * The in-app parent notice this policy matches (CHILD_NOTICE_VERSION in the
