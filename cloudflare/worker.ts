@@ -14,6 +14,7 @@
  * @see src/lib/church-search.ts — the handler, shared with the Netlify shim
  * @see wrangler.jsonc — assets config and `run_worker_first`
  */
+import { handleNewsletter, newsletterStep, type NewsletterEnv } from '../src/lib/newsletter.ts';
 import { handleChurchSearch } from '../src/lib/church-search.ts';
 import { handleAsk, type AskEnv } from './ask.ts';
 import { parseChurchInterest } from '../src/lib/church-interest.ts';
@@ -74,6 +75,8 @@ type Env = {
   AI?: AskEnv['AI'];
   /** Rate limit for /api/ask. */
   ASK_LIMIT?: AskEnv['ASK_LIMIT'];
+  /** Rate limit for the newsletter form. */
+  NEWSLETTER_LIMIT?: NewsletterEnv['NEWSLETTER_LIMIT'];
 };
 
 /** Trailing slash tolerated so a hand-typed URL behaves like the one the form sends. */
@@ -303,6 +306,9 @@ export default {
     if (request.method === 'POST' && isChurchInterest(pathname)) {
       return handleChurchInterest(request, env, ctx);
     }
+
+    const newsletter = request.method === 'POST' ? newsletterStep(pathname) : null;
+    if (newsletter) return handleNewsletter(request, newsletter, env);
 
     const media = mediaKey(pathname);
     if (media) {

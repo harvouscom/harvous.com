@@ -1,0 +1,22 @@
+---
+/** /newsletter/ — somewhere to send people who want the emails. The same form is in every footer. */
+import NextLayout from "../../layouts/NextLayout.astro";
+import NewsletterForm from "../../components/next/NewsletterForm.astro";
+---
+
+<NextLayout title="Newsletter — Harvous" description="What’s new in Harvous and ideas for studying the Bible, in your email now and then.">
+  <section class="nx-wrap nl">
+    <h1 class="nx-display">The Harvous newsletter</h1>
+    <p class="nx-lead">
+      What’s new in Harvous, and ideas for remembering what you study. I write it myself, and only
+      when there’s something to say. You can stop it any time.
+    </p>
+    <NewsletterForm id="newsletter-email" />
+  </section>
+</NextLayout>
+
+<style>
+  .nl { display: grid; gap: 1.5rem; justify-items: start; padding-block: clamp(7rem, 16vw, 11rem) clamp(5rem, 10vw, 8rem); }
+  .nl :global(.nx-lead) { max-width: 36rem; margin: 0; }
+  .nl :global(.nxn) { width: 100%; }
+</style>

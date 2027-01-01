@@ -53,6 +53,11 @@
       "/api/*",
       "/for/churches",
       "/for/churches/",
+      // The newsletter form and the button behind its link (src/lib/newsletter.ts).
+      "/newsletter",
+      "/newsletter/",
+      "/newsletter/confirm",
+      "/newsletter/confirm/",
       "/touring-harvous-short.mp4",
       "/harvous-3-walkthrough.mp4",
       "/harvous-intro.mp4"
@@ -108,7 +113,8 @@
   // namespace id is any number unique to this account's rate limits.
   "ai": { "binding": "AI" },
   "ratelimits": [
-    { "name": "ASK_LIMIT", "namespace_id": "4101", "simple": { "limit": 10, "period": 60 } }
+    { "name": "ASK_LIMIT", "namespace_id": "4101", "simple": { "limit": 10, "period": 60 } },
+    { "name": "NEWSLETTER_LIMIT", "namespace_id": "4103", "simple": { "limit": 5, "period": 60 } }
   ],
 
   "observability": {
@@ -157,7 +163,8 @@
       // never use up production's.
       "ai": { "binding": "AI" },
       "ratelimits": [
-        { "name": "ASK_LIMIT", "namespace_id": "4102", "simple": { "limit": 10, "period": 60 } }
+        { "name": "ASK_LIMIT", "namespace_id": "4102", "simple": { "limit": 10, "period": 60 } },
+        { "name": "NEWSLETTER_LIMIT", "namespace_id": "4104", "simple": { "limit": 5, "period": 60 } }
       ]
     }
   }
