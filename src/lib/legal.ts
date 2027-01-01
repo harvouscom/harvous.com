@@ -1,5 +1,5 @@
 /** "Last updated" dates for the legal pages (live and /next). */
-export const PRIVACY_UPDATED = "December 31, 2026";
+export const PRIVACY_UPDATED = "January 1, 2027";
 export const TERMS_UPDATED = "June 30, 2025";
 
 /**

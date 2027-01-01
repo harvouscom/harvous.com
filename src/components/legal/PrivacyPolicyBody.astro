@@ -34,6 +34,12 @@ const showChildren = draftPageIsReachable("privacy/children");
       your account and is private by default.
     </p>
     <p class="mt-3 text-[var(--color-ink-soft)]">
+      <strong class="text-[var(--color-ink)]">Payments.</strong> If you pay for Harvous Plus or a
+      church plan, Polar takes the payment. Your card details go to Polar, not to us. We send Polar
+      your account id and email address, and we keep a record of your plan and when it renews or
+      ends.
+    </p>
+    <p class="mt-3 text-[var(--color-ink-soft)]">
       <strong class="text-[var(--color-ink)]">Usage and device data.</strong> We collect technical
       and product-usage information to keep Harvous reliable and to understand how the app is used
       — for example browser or device type, app version, pages or screens viewed, feature usage,
@@ -63,8 +69,9 @@ const showChildren = draftPageIsReachable("privacy/children");
       Your notes are private unless you choose to share them. When you create a share link, only
       the content you explicitly share becomes accessible to people with that link. We use trusted
       service providers who process data on our behalf under appropriate agreements, including
-      Clerk (authentication), PlanetScale (database), Cloudflare (file storage, backups and some emails), PostHog
-      (product analytics), and Audienceful (email). These providers only receive what they need to
+      Clerk (authentication), Fly.io (the servers that run Harvous), PlanetScale (database),
+      Cloudflare (delivering the app and website, file storage, backups, and some emails), Polar
+      (payments), PostHog (product analytics), and Audienceful (email). These providers only receive what they need to
       perform their services for us.
     </p>
     <p class="mt-3 text-[var(--color-ink-soft)]">
@@ -76,8 +83,11 @@ const showChildren = draftPageIsReachable("privacy/children");
     <p class="mt-3 text-[var(--color-ink-soft)]">
       If you use Connector, which is part of Harvous Plus, you can connect AI apps such as Claude or
       ChatGPT to your account. A connected app can read your notes, highlights, and the spaces you
-      belong to when you ask it questions; it cannot change anything. Locked notes are not readable,
-      and Bible verse text is not sent, only references. What an app does with what it reads is
+      belong to when you ask it questions. It can also start a new note for you, but only if you
+      turn on "Let AI apps start notes" in Settings, which is off until you do. We then save what
+      the app sends for that note, such as a title, a summary of your chat, and Bible references.
+      A connected app cannot change or delete the notes you already have. Locked notes are not
+      readable, and Bible verse text is not sent, only references. What an app does with what it reads is
       governed by that service's own terms and privacy policy, not this one. Harvous records which
       apps you have connected, when each last used the connection, and how many requests were made
       each day. You can see connected apps and disconnect any of them in Settings.
@@ -107,10 +117,18 @@ const showChildren = draftPageIsReachable("privacy/children");
   <div>
     <h2 class="text-xl font-semibold text-[var(--color-ink)]">Data retention and deletion</h2>
     <p class="mt-3 text-[var(--color-ink-soft)]">
-      We retain your account and content for as long as your account is active. You may request
-      deletion of your account and associated data by contacting us. Some information may be kept
-      briefly where required for legal or security purposes, or for a limited time in analytics or
-      email systems after deletion while those systems process the request.
+      We retain your account and content for as long as your account is active. You can
+      delete your account yourself in the app, in Settings under My Notes, or email us and we will
+      do it for you. Deleting your account permanently removes your notes and the rest of your
+      study data, and cancels a Harvous Plus subscription. It can't be undone, so export anything
+      you want to keep first.
+    </p>
+    <p class="mt-3 text-[var(--color-ink-soft)]">
+      A few things can remain. Things you helped make for a church, such as a teaching series,
+      belong to that church and stay with it, marked only with your old account id. Polar keeps the
+      payment records that tax law requires. Some information may be kept briefly where required for
+      legal or security purposes, or for a limited time in backups, analytics or email systems while
+      those systems process the request.
     </p>
   </div>
 
