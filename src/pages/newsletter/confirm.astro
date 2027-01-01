@@ -1,0 +1,57 @@
+---
+/**
+ * The link in the newsletter email. The token is after the `#`, so it reaches no server log or
+ * analytics, and joining takes a press, because mail scanners open every link they see.
+ */
+import NextLayout from "../../layouts/NextLayout.astro";
+---
+
+<NextLayout title="Confirm your email — Harvous" description="One press to get the Harvous newsletter." noindex>
+  <section class="nx-wrap nl" data-confirm>
+    <h1 class="nx-display" data-title>One last press</h1>
+    <p class="nx-lead" data-line role="status">This confirms that the address is yours and that you’d like the newsletter.</p>
+    <button class="nx-btn nx-btn--accent" type="button">Confirm email</button>
+    <noscript><p>This page needs JavaScript. Email derek@harvous.com instead and I’ll add you.</p></noscript>
+  </section>
+</NextLayout>
+
+<script>
+  const root = document.querySelector("[data-confirm]")!;
+  const button = root.querySelector("button")!;
+  const title = root.querySelector("[data-title]")!;
+  const line = root.querySelector("[data-line]")!;
+  const token = location.hash.slice(1);
+  history.replaceState(null, "", location.pathname);
+
+  const say = (heading: string, words: string) => {
+    title.textContent = heading;
+    line.textContent = words;
+  };
+  const expired = () => {
+    button.hidden = true;
+    say("That link has expired", "Links work for seven days. You can ask for a new one at the bottom of this page.");
+  };
+  if (!token) expired();
+
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    const status = await fetch("/newsletter/confirm/", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: new URLSearchParams({ token }),
+    }).then((response) => response.status, () => 0);
+    button.disabled = false;
+    if (status === 200) {
+      button.hidden = true;
+      say("You’re on the list", "Thanks for asking for it. You’ll hear from me when there’s something worth saying.");
+    } else if (status === 400) expired();
+    else say("That didn’t work, sorry", "Try again in a minute, or email derek@harvous.com and I’ll add you.");
+  });
+</script>
+
+<style>
+  .nl { display: grid; gap: 1.5rem; justify-items: start; padding-block: clamp(7rem, 16vw, 11rem) clamp(5rem, 10vw, 8rem); }
+  .nl .nx-lead { max-width: 36rem; margin: 0; }
+  .nl .nx-btn { border: 0; font-family: inherit; cursor: pointer; }
+  .nl .nx-btn[hidden] { display: none; }
+</style>

@@ -6,6 +6,7 @@
  */
 import { Icon } from "astro-icon/components";
 import OptimizedImage from "../OptimizedImage.astro";
+import NewsletterForm from "./NewsletterForm.astro";
 
 const year = new Date().getFullYear();
 
@@ -94,6 +95,14 @@ const groups = [
         ))}
       </nav>
     </div>
+
+    <section class="nxf__news" aria-labelledby="footer-newsletter">
+      <div>
+        <h2 class="nxf__news-title" id="footer-newsletter">Get the newsletter</h2>
+        <p>What’s new in Harvous and ideas for studying, now and then.</p>
+      </div>
+      <NewsletterForm id="footer-newsletter-email" />
+    </section>
 
     <div class="nxf__legal">
       <p>
@@ -201,6 +210,18 @@ const groups = [
     text-decoration: none;
   }
   .nxf__cols a:hover { color: var(--color-ink); }
+
+  .nxf__news {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 3rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  .nxf__news-title { margin: 0 0 0.25rem; font-size: 1.125rem; font-weight: 600; color: var(--color-ink); }
+  .nxf__news p { margin: 0; font-size: 0.9375rem; color: var(--color-ink-soft); }
+  .nxf__news :global(.nxn) { flex: 1 1 18rem; }
 
   .nxf__legal {
     display: flex;

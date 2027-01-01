@@ -1,0 +1,88 @@
+---
+/**
+ * NewsletterForm — one field and a button. Works without JavaScript (the Worker answers with a
+ * page to land on); with it, the answer replaces the form in place. See src/lib/newsletter.ts.
+ */
+interface Props {
+  /** Unique per form on the page. */
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<div class="nxn" data-newsletter>
+  <form class="nxn__form" method="POST" action="/newsletter/">
+    <p class="nxn__trap" aria-hidden="true">
+      <label>Don’t fill this out if you’re human <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    </p>
+    <input type="hidden" name="page" value={Astro.url.pathname} />
+    <label class="nxn__label" for={id}>Email</label>
+    <input class="nxn__field" id={id} name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required />
+    <button class="nx-btn nx-btn--accent nxn__button" type="submit">Subscribe</button>
+  </form>
+  <p class="nxn__said" role="status"></p>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-newsletter]")) {
+    const form = root.querySelector("form")!;
+    const said = root.querySelector<HTMLElement>('[role="status"]')!;
+    const button = form.querySelector("button")!;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = new URLSearchParams(new FormData(form) as never);
+      button.disabled = true;
+      said.textContent = "";
+      const status = await fetch("/newsletter/", { method: "POST", headers: { Accept: "application/json" }, body: data }).then(
+        (response) => response.status,
+        () => 0,
+      );
+      button.disabled = false;
+      if (status === 200) {
+        form.hidden = true;
+        said.textContent = `Check your email. I sent a link to ${data.get("email")}, and you’re on the list once you press it.`;
+      } else {
+        said.textContent =
+          status === 400
+            ? "That doesn’t look like an email address. Can you check it?"
+            : status === 429
+              ? "That’s a lot of tries. Give it a minute."
+              : "That didn’t work, sorry. Try again later, or email derek@harvous.com and I’ll add you.";
+      }
+    });
+  }
+</script>
+
+<style>
+  .nxn { max-width: 27rem; }
+  .nxn__form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .nxn__form[hidden] { display: none; }
+  .nxn__label,
+  .nxn__trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .nxn__field {
+    flex: 1 1 12rem;
+    min-width: 0;
+    min-height: 3rem;
+    padding: 0 1.15rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    /* 16px: anything smaller and iPhone zooms the page in. */
+    font: inherit;
+    font-size: 1rem;
+  }
+  .nxn__field:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+  .nxn__button { border: 0; font-family: inherit; cursor: pointer; }
+  .nxn__button:disabled { opacity: 0.6; cursor: default; }
+  .nxn__said { margin: 0.75rem 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink); overflow-wrap: anywhere; }
+  .nxn__said:empty { display: none; }
+</style>
